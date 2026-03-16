@@ -756,6 +756,81 @@ Here is the updated HTML code. The email address is now a clickable `mailto` lin
         });
       });
 
+      // review submission
+      const submitReviewBtn = document.getElementById('submitReviewBtn');
+      submitReviewBtn.addEventListener('click', () => {
+        const reviewText = document.getElementById('reviewText').value.trim();
+        const reviewerName = document.getElementById('reviewerName').value.trim() || 'Anonymous';
+        if (currentStars === 0) { showToast('⭐ Please select a rating first!'); return; }
+        if (!reviewText || reviewText.length < 10) { showToast('✍️ Please write a review (at least 10 characters).'); return; }
+        const newReview = document.createElement('div');
+        newReview.className = 'review-card';
+        newReview.style.animation = 'fadeUp 0.6s ease-out';
+        let stars = '';
+        for (let i = 0; i < currentStars; i++) stars += '<i class="fas fa-star"></i>';
+        newReview.innerHTML = `<div class="stars">${stars}</div><p>"${reviewText}"</p><div class="reviewer"><div class="avatar">${reviewerName[0].toUpperCase()}</div><div><strong>${reviewerName}</strong><br>visitor</div></div>`;
+        document.getElementById('reviewContainer').prepend(newReview);
+        document.getElementById('reviewText').value = '';
+        document.getElementById('reviewerName').value = '';
+        currentStars = 0;
+        starBtns.forEach(b => b.classList.remove('on'));
+        showToast('✅ Thank you for your review!');
+      });
+
+      // contact form submission
+      const contactBtn = document.getElementById('contactBtn');
+      contactBtn.addEventListener('click', () => {
+        const fName = document.getElementById('fName').value.trim();
+        const lName = document.getElementById('lName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const subject = document.getElementById('subject').value.trim();
+        const msg = document.getElementById('msg').value.trim();
+        
+        if (!fName || fName.length < 2) { showToast('❌ First name must be at least 2 characters.'); return; }
+        if (!lName || lName.length < 2) { showToast('❌ Last name must be at least 2 characters.'); return; }
+        if (!email || !email.includes('@')) { showToast('❌ Please enter a valid email.'); return; }
+        if (!subject) { showToast('❌ Subject is required.'); return; }
+        if (!msg || msg.length < 10) { showToast('❌ Message must be at least 10 characters.'); return; }
+        
+        const originalText = contactBtn.textContent;
+        contactBtn.disabled = true;
+        contactBtn.textContent = '📤 Sending...';
+        
+        setTimeout(() => {
+          document.getElementById('fName').value = '';
+          document.getElementById('lName').value = '';
+          document.getElementById('email').value = '';
+          document.getElementById('subject').value = '';
+          document.getElementById('msg').value = '';
+          contactBtn.disabled = false;
+          contactBtn.textContent = originalText;
+          showToast('✅ Message sent successfully! We\'ll contact you soon.');
+        }, 1200);
+      });
+
+      // smooth scroll for all hash links
+      document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', e => {
+          const target = document.querySelector(link.getAttribute('href'));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // toast notification function
+      function showToast(message) {
+        const toast = document.getElementById('toastMsg');
+        toast.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3500);
+      }
+    })();
+  </script>
+</body>
+</html>
+
       function showToast(m) { let t = document.getElementById('toastMsg'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000); }
 
       // submit review
