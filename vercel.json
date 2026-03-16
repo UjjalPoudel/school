@@ -1,0 +1,11 @@
+{
+  "public": true,
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/school.html"
+    }
+  ]
+}
